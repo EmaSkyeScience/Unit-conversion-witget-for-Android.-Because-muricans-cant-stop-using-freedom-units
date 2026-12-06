@@ -2,6 +2,10 @@
 
 Widget para la pantalla de inicio de Android 16 (funciona desde Android 12) que convierte las unidades que se usan en EE. UU. al sistema métrico, sin abrir ninguna app.
 
+![Velocidad](docs/1_velocidad.png) ![Temperatura](docs/2_temperatura.png) ![Distancia](docs/3_distancia.png)
+
+*Capturas generadas por las pruebas de Robolectric. En el móvil los colores siguen tu fondo de pantalla.*
+
 | Categoría | Unidades de EE. UU. | Unidades métricas |
 |---|---|---|
 | Velocidad | mph, ft/s, nudos | km/h, m/s |
