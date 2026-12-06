@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Freedom Units</string>
+    <string name="widget_name">Conversor imperial → métrico</string>
+    <string name="widget_description">Convierte velocidad, distancia, volumen, temperatura y área de unidades de EE. UU. a métricas.</string>
+    <string name="input_title">%1$s · %2$s</string>
+    <string name="input_hint">Cantidad</string>
+    <string name="input_invalid">Escribe un número</string>
+    <string name="ok">Convertir</string>
+    <string name="cancel">Cancelar</string>
+    <string name="swap">Invertir dirección</string>
+    <string name="main_title">Conversor de unidades imperiales</string>
+    <string name="main_body">Este es un widget para la pantalla de inicio.\n\n1. Mantén pulsado un espacio vacío de la pantalla de inicio.\n2. Toca «Widgets» y busca «Freedom Units».\n3. Arrastra el conversor a la pantalla.\n\nCómo se usa:\n• Toca una pestaña (Velocidad, Distancia, Volumen, Temp., Área) para cambiar de categoría.\n• Toca el número para escribir una cantidad.\n• Toca la unidad (por ejemplo «mph ▾») para pasar a la siguiente.\n• Toca ⇄ para convertir al revés (métrico → imperial).</string>
+    <string name="add_widget">Añadir widget a la pantalla de inicio</string>
+    <string name="pin_requested">Confirma en el diálogo para añadir el widget</string>
+</resources>

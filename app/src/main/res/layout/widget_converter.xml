@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:clipToOutline="true"
+    android:orientation="vertical"
+    android:padding="10dp">
+
+    <!-- Pestañas de categoría -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView android:id="@+id/chip_speed" style="@style/WidgetChip" android:text="Velocidad" />
+        <TextView android:id="@+id/chip_distance" style="@style/WidgetChip" android:text="Distancia" />
+        <TextView android:id="@+id/chip_volume" style="@style/WidgetChip" android:text="Volumen" />
+        <TextView android:id="@+id/chip_temperature" style="@style/WidgetChip" android:text="Temp." />
+        <TextView android:id="@+id/chip_area" style="@style/WidgetChip" android:text="Área" />
+    </LinearLayout>
+
+    <!-- Origen ⇄ destino -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout style="@style/WidgetPanel">
+            <TextView
+                android:id="@+id/from_value"
+                style="@style/WidgetValue"
+                android:textColor="@color/widget_text_primary"
+                android:text="60" />
+            <TextView
+                android:id="@+id/from_unit"
+                style="@style/WidgetUnit"
+                android:text="mph ▾" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/swap"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginHorizontal="6dp"
+            android:background="@drawable/swap_background"
+            android:contentDescription="@string/swap"
+            android:gravity="center"
+            android:text="⇄"
+            android:textColor="@color/widget_on_accent"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <LinearLayout style="@style/WidgetPanel">
+            <TextView
+                android:id="@+id/to_value"
+                style="@style/WidgetValue"
+                android:textColor="@color/widget_result"
+                android:text="96.561" />
+            <TextView
+                android:id="@+id/to_unit"
+                style="@style/WidgetUnit"
+                android:text="km/h ▾" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/formula"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="1 mph = 1.609 km/h"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="12sp" />
+</LinearLayout>

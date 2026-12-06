@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Regla con flechas de conversión, dentro de la zona segura de 66dp del icono adaptable. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Regla -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,58h48v14h-48z" />
+    <path
+        android:fillColor="#1E3A8A"
+        android:pathData="M35,58h2v7h-2zM43,58h2v5h-2zM51,58h2v7h-2zM59,58h2v5h-2zM67,58h2v7h-2zM73,58h2v5h-2z" />
+    <!-- Flecha derecha -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M32,40h34v-6l10,9l-10,9v-6h-34z" />
+</vector>
