@@ -2,7 +2,7 @@
 
 Widget para la pantalla de inicio de Android 16 (funciona desde Android 12) que convierte las unidades que se usan en EE. UU. al sistema métrico, sin abrir ninguna app.
 
-![Velocidad](docs/1_velocidad.png) ![Temperatura](docs/2_temperatura.png) ![Distancia](docs/3_distancia.png)
+![Velocidad](docs/1_velocidad.png) ![Temperatura](docs/2_temperatura.png) ![Distancia](docs/3_distancia.png) ![Altura](docs/5_altura.png)
 
 *Capturas generadas por las pruebas de Robolectric. En el móvil los colores siguen tu fondo de pantalla.*
 
@@ -10,14 +10,16 @@ Widget para la pantalla de inicio de Android 16 (funciona desde Android 12) que 
 |---|---|---|
 | Velocidad | mph, ft/s, nudos | km/h, m/s |
 | Distancia | in, ft, yd, mi, millas náuticas | mm, cm, m, km |
+| Altura (personas) | pies + pulgadas a la vez (5′ 9″) | cm, m |
+| Peso | lb, oz, toneladas cortas | g, kg, t |
 | Volumen (medidas de EE. UU.) | tsp, tbsp, fl oz, cup, pt, qt, gal, ft³ | mL, L, m³ |
 | Temperatura | °F | °C, K |
 | Área | in², ft², yd², acres, mi² | cm², m², ha, km² |
 
 ## Uso
 
-- **Pestañas** (Velocidad, Distancia, Volumen, Temp., Área): cambian de categoría. Cada categoría recuerda su última cantidad y sus unidades.
-- **Número**: al tocarlo se abre un teclado numérico con vista previa del resultado. Acepta coma o punto decimal.
+- **Pestañas** (Vel., Dist., Altura, Peso, Vol., Temp., Área): cambian de categoría. Cada categoría recuerda su última cantidad y sus unidades.
+- **Número**: al tocarlo se abre un teclado numérico con vista previa del resultado. Acepta coma o punto decimal. En **Altura** hay dos casillas, pies y pulgadas (5 ft 9 in → 175,26 cm). Al revés, 180 cm se muestra como 5′ 10,9″.
 - **Unidad** (por ejemplo `mph ▾`): pasa a la siguiente unidad. Al cambiar la unidad imperial se elige sola la métrica más natural (pulgadas → cm, millas → km, acres → ha…), aunque también puedes cambiarla a mano.
 - **⇄**: invierte la dirección (métrico → imperial) y conserva la cantidad.
 - La línea inferior muestra la equivalencia de referencia, por ejemplo `1 mph = 1,609 km/h`.

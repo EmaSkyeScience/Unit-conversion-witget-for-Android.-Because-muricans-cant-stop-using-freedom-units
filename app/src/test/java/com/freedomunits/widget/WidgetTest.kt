@@ -38,9 +38,9 @@ class WidgetTest {
         shadowOf(context).clearBroadcastIntents()
     }
 
-    private fun snapshot(name: String) {
+    private fun snapshot(name: String, widthDp: Int = 360) {
         val v = view()
-        val w = (360 * context.resources.displayMetrics.density).toInt()
+        val w = (widthDp * context.resources.displayMetrics.density).toInt()
         val h = (170 * context.resources.displayMetrics.density).toInt()
         v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
@@ -88,6 +88,29 @@ class WidgetTest {
         assertEquals("tsp ▾", text(R.id.to_unit))  // la dirección invertida se mantiene
         tap(R.id.swap)
         snapshot("4_volumen")
+    }
+
+    @Test fun heightAndWeight() {
+        tap(R.id.chip_height)
+        assertEquals("5′ 9″", text(R.id.from_value))
+        assertEquals("ft + in", text(R.id.from_unit))
+        assertEquals("175,26", text(R.id.to_value))
+        assertEquals("cm ▾", text(R.id.to_unit))
+        assertEquals("1′ 0″ = 30,48 cm", text(R.id.formula))
+        snapshot("5_altura")
+        snapshot("5_altura_estrecho", widthDp = 260)
+
+        tap(R.id.swap)  // 175,26 cm → 5′ 9″
+        assertEquals("cm ▾", text(R.id.from_unit))
+        assertEquals("5′ 9″", text(R.id.to_value))
+        assertEquals("100 cm = 3′ 3,4″", text(R.id.formula))
+
+        tap(R.id.chip_weight)
+        assertEquals("150", text(R.id.from_value))
+        assertEquals("cm ▾".replace("cm", "kg"), text(R.id.from_unit)) // la dirección invertida se mantiene
+        tap(R.id.swap)
+        assertEquals("lb ▾", text(R.id.from_unit))
+        snapshot("6_peso")
     }
 
     @Test fun valueFromInputIsShown() {

@@ -4,12 +4,12 @@
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">30dp</item>
         <item name="android:layout_weight">1</item>
-        <item name="android:layout_marginHorizontal">1dp</item>
+        <item name="android:layout_marginHorizontal">0.5dp</item>
         <item name="android:gravity">center</item>
         <item name="android:maxLines">1</item>
         <item name="android:ellipsize">end</item>
-        <item name="android:paddingHorizontal">2dp</item>
-        <item name="android:textSize">11sp</item>
+        <item name="android:paddingHorizontal">0dp</item>
+        <item name="android:textSize">10.5sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textColor">@color/widget_text_secondary</item>
         <item name="android:background">@drawable/chip_unselected</item>

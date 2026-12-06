@@ -14,9 +14,11 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
-        <TextView android:id="@+id/chip_speed" style="@style/WidgetChip" android:text="Velocidad" />
-        <TextView android:id="@+id/chip_distance" style="@style/WidgetChip" android:text="Distancia" />
-        <TextView android:id="@+id/chip_volume" style="@style/WidgetChip" android:text="Volumen" />
+        <TextView android:id="@+id/chip_speed" style="@style/WidgetChip" android:text="Vel." />
+        <TextView android:id="@+id/chip_distance" style="@style/WidgetChip" android:text="Dist." />
+        <TextView android:id="@+id/chip_height" style="@style/WidgetChip" android:text="Altura" />
+        <TextView android:id="@+id/chip_weight" style="@style/WidgetChip" android:text="Peso" />
+        <TextView android:id="@+id/chip_volume" style="@style/WidgetChip" android:text="Vol." />
         <TextView android:id="@+id/chip_temperature" style="@style/WidgetChip" android:text="Temp." />
         <TextView android:id="@+id/chip_area" style="@style/WidgetChip" android:text="Área" />
     </LinearLayout>

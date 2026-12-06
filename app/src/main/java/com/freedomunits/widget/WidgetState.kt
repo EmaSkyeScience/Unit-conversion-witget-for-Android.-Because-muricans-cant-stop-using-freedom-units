@@ -16,8 +16,8 @@ class WidgetState(context: Context, private val widgetId: Int) {
     private fun catKey(cat: Category, name: String) = key("${cat.name}_$name")
 
     var category: Category
-        get() = Category.entries.getOrElse(prefs.getInt(key("cat"), 0)) { Category.SPEED }
-        set(v) = prefs.edit { putInt(key("cat"), v.ordinal) }
+        get() = Category.entries.firstOrNull { it.name == prefs.getString(key("category"), null) } ?: Category.SPEED
+        set(v) = prefs.edit { putString(key("category"), v.name) }
 
     /** false: imperial → métrico (por defecto); true: métrico → imperial. */
     var reversed: Boolean

@@ -15,6 +15,8 @@ data class UnitDef(
     val name: String,
     val factor: Double,
     val offset: Double = 0.0,
+    /** El valor se guarda en pulgadas pero se muestra y se escribe como pies + pulgadas (5′ 9″). */
+    val feetInches: Boolean = false,
 ) {
     fun toBase(value: Double) = value * factor + offset
     fun fromBase(base: Double) = (base - offset) / factor
@@ -26,6 +28,8 @@ data class UnitDef(
  */
 enum class Category(
     val label: String,
+    /** Etiqueta corta para las pestañas del widget. */
+    val shortLabel: String,
     val imperial: List<UnitDef>,
     val metric: List<UnitDef>,
     val defaultMetric: List<Int>,
@@ -34,6 +38,7 @@ enum class Category(
 ) {
     SPEED(
         label = "Velocidad",
+        shortLabel = "Vel.",
         imperial = listOf(
             UnitDef("mph", "millas por hora", 0.44704),
             UnitDef("ft/s", "pies por segundo", 0.3048),
@@ -48,6 +53,7 @@ enum class Category(
     ),
     DISTANCE(
         label = "Distancia",
+        shortLabel = "Dist.",
         imperial = listOf(
             UnitDef("in", "pulgadas", 0.0254),
             UnitDef("ft", "pies", 0.3048),
@@ -64,8 +70,38 @@ enum class Category(
         defaultMetric = listOf(1, 2, 2, 3, 3),
         defaultValue = 1.0,
     ),
+    HEIGHT(
+        label = "Altura",
+        shortLabel = "Altura",
+        imperial = listOf(
+            UnitDef("ft + in", "pies y pulgadas", 0.0254, feetInches = true),
+        ),
+        metric = listOf(
+            UnitDef("cm", "centímetros", 0.01),
+            UnitDef("m", "metros", 1.0),
+        ),
+        defaultMetric = listOf(0),
+        defaultValue = 69.0, // 5′ 9″
+    ),
+    WEIGHT(
+        label = "Peso",
+        shortLabel = "Peso",
+        imperial = listOf(
+            UnitDef("lb", "libras", 0.45359237),
+            UnitDef("oz", "onzas", 0.028349523125),
+            UnitDef("ton", "toneladas cortas (EE. UU.)", 907.18474),
+        ),
+        metric = listOf(
+            UnitDef("g", "gramos", 0.001),
+            UnitDef("kg", "kilogramos", 1.0),
+            UnitDef("t", "toneladas métricas", 1000.0),
+        ),
+        defaultMetric = listOf(1, 0, 2),
+        defaultValue = 150.0,
+    ),
     VOLUME(
         label = "Volumen",
+        shortLabel = "Vol.",
         // Medidas de EE. UU. (US customary), no las británicas.
         imperial = listOf(
             UnitDef("tsp", "cucharaditas", 0.00492892159375),
@@ -86,7 +122,8 @@ enum class Category(
         defaultValue = 1.0,
     ),
     TEMPERATURE(
-        label = "Temp.",
+        label = "Temperatura",
+        shortLabel = "Temp.",
         imperial = listOf(
             UnitDef("°F", "grados Fahrenheit", 5.0 / 9.0, -160.0 / 9.0),
         ),
@@ -100,6 +137,7 @@ enum class Category(
     ),
     AREA(
         label = "Área",
+        shortLabel = "Área",
         imperial = listOf(
             UnitDef("in²", "pulgadas cuadradas", 0.00064516),
             UnitDef("ft²", "pies cuadrados", 0.09290304),
@@ -141,6 +179,40 @@ object Converter {
         }
         val text = DecimalFormat(pattern, DecimalFormatSymbols.getInstance(locale)).format(value)
         return if (text == "-0") "0" else text
+    }
+
+    /** Formatea un valor en la unidad dada; pies + pulgadas se muestra como 5′ 9″. */
+    fun format(value: Double, unit: UnitDef, locale: Locale = Locale.getDefault()): String =
+        if (!unit.feetInches) format(value, locale) else {
+            val (ft, inches) = splitFeetInches(value)
+            val sign = if (value < 0) "-" else ""
+            "$sign$ft′ ${DecimalFormat("0.#", DecimalFormatSymbols.getInstance(locale)).format(inches)}″"
+        }
+
+    /** 69,4 in → (5, 9,4). Redondea a décimas y evita resultados como 5′ 12″. */
+    fun splitFeetInches(totalInches: Double): Pair<Long, Double> {
+        val tenths = Math.round(abs(totalInches) * 10)
+        return Pair(tenths / 120, (tenths % 120) / 10.0)
+    }
+
+    /** "96,561 km/h", o "5′ 9″" para pies + pulgadas (el símbolo ya va en el número). */
+    fun withUnit(value: Double, unit: UnitDef, locale: Locale = Locale.getDefault()): String =
+        if (unit.feetInches) format(value, unit, locale) else "${format(value, locale)} ${unit.symbol}"
+
+    /** Cantidad de referencia para la línea "1 mph = 1,609 km/h" de cada unidad de origen. */
+    fun referenceValue(cat: Category, from: UnitDef): Double = when {
+        cat == Category.TEMPERATURE -> convert(0.0, Category.TEMPERATURE.metric[0], from) // punto de congelación
+        from.feetInches -> 12.0                       // 1′ 0″
+        cat == Category.HEIGHT && from.symbol == "cm" -> 100.0
+        else -> 1.0
+    }
+
+    /** Pies y pulgadas escritos por separado → pulgadas totales. Un campo vacío cuenta como 0. */
+    fun parseFeetInches(feet: String, inches: String): Double? {
+        if (feet.isBlank() && inches.isBlank()) return null
+        val f = if (feet.isBlank()) 0.0 else parse(feet) ?: return null
+        val i = if (inches.isBlank()) 0.0 else parse(inches) ?: return null
+        return f * 12 + i
     }
 
     /** Texto editable sin separadores de miles ni notación científica: 1234.5 → "1234.5". */

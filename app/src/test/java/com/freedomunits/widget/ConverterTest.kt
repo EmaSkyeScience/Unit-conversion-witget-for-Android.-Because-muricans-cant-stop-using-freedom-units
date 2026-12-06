@@ -47,6 +47,30 @@ class ConverterTest {
         assertEquals(6.4516, conv(Category.AREA, 1.0, "in²", "cm²"), 1e-12)
     }
 
+    @Test fun weight() {
+        assertEquals(0.45359237, conv(Category.WEIGHT, 1.0, "lb", "kg"), 1e-12)
+        assertEquals(68.0388555, conv(Category.WEIGHT, 150.0, "lb", "kg"), 1e-9)
+        assertEquals(28.349523125, conv(Category.WEIGHT, 1.0, "oz", "g"), 1e-9)
+        assertEquals(16.0, conv(Category.WEIGHT, 1.0, "lb", "oz"), 1e-12)
+        assertEquals(0.90718474, conv(Category.WEIGHT, 1.0, "ton", "t"), 1e-12)
+    }
+
+    @Test fun heightFeetAndInches() {
+        val es = Locale.forLanguageTag("es-ES")
+        val ftIn = Category.HEIGHT.imperial[0]
+        val inches = Converter.parseFeetInches("5", "9")!!
+        assertEquals(69.0, inches, 0.0)
+        assertEquals(175.26, conv(Category.HEIGHT, inches, "ft + in", "cm"), 1e-9)
+        assertEquals("5′ 9″", Converter.format(69.0, ftIn, es))
+        assertEquals("6′ 0″", Converter.format(71.98, ftIn, es))       // sin "5′ 12″"
+        assertEquals("5′ 9,5″", Converter.format(69.5, ftIn, es))
+        assertEquals("5′ 10,9″", Converter.format(Converter.convert(180.0, Category.HEIGHT.metric[0], ftIn), ftIn, es))
+        assertEquals(6.0, Converter.parseFeetInches("", "6")!!, 0.0)
+        assertEquals(72.0, Converter.parseFeetInches("6", "")!!, 0.0)
+        assertEquals(null, Converter.parseFeetInches("", ""))
+        assertEquals(null, Converter.parseFeetInches("x", "3"))
+    }
+
     @Test fun roundTrip() {
         for (cat in Category.entries) for (i in cat.imperial) for (m in cat.metric) {
             assertEquals(12.5, Converter.convert(Converter.convert(12.5, i, m), m, i), 1e-9)

@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:hint="@string/input_hint"
-            android:imeOptions="actionDone"
+            android:imeOptions="actionNext"
             android:importantForAutofill="no"
             android:inputType="numberDecimal"
             android:maxLines="1"
@@ -36,6 +36,30 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:textSize="20sp" />
+
+        <!-- Solo para altura: segunda casilla con las pulgadas -->
+        <EditText
+            android:id="@+id/input_value2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_weight="1"
+            android:hint="@string/input_hint_inches"
+            android:imeOptions="actionDone"
+            android:importantForAutofill="no"
+            android:inputType="numberDecimal"
+            android:maxLines="1"
+            android:textSize="28sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/input_unit2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="in"
+            android:textSize="20sp"
+            android:visibility="gone" />
     </LinearLayout>
 
     <TextView
